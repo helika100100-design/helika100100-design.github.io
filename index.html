@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed Halika — SafeZone · Full-Stack Platform Engineer</title>
+<meta name="description" content="Mohamed Halika — founder & full-stack platform engineer building SafeZone, an AI-powered CCTV & smart-home security platform in New York. A tour of 15+ real product screens.">
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --violet:#c084fc;--cyan:#67e8f9;--indigo:#a78bfa;--green:#4ade80;
+  --bg:#070a13;--bg2:#0b1020;--card:#101728;--line:rgba(255,255,255,.08);
+  --txt:#eef2ff;--dim:#93a3c0;--mono:'Fira Code',monospace;
+  --grad:linear-gradient(120deg,#c084fc 0%,#a78bfa 45%,#67e8f9 100%);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.mono{font-family:var(--mono)}
+.eyebrow{font-family:var(--mono);color:var(--cyan);font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,10,19,.72);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{font-family:var(--mono);font-weight:600;color:#fff;font-size:15px}
+.brand b{color:var(--violet)}
+.navlinks{display:flex;gap:24px;font-size:14px;color:var(--dim);align-items:center}
+.navlinks a:hover{color:#fff}
+.navlinks .cta{color:#0a0f1e;background:var(--grad);padding:8px 15px;border-radius:9px;font-weight:600}
+@media(max-width:760px){.navlinks a:not(.cta){display:none}}
+
+.hero{position:relative;overflow:hidden;padding:92px 0 66px}
+.hero .glow{position:absolute;border-radius:50%;filter:blur(140px);opacity:.2;pointer-events:none}
+.hero .g1{width:560px;height:560px;background:#8b5cf6;top:-180px;left:-140px}
+.hero .g2{width:480px;height:480px;background:#22d3ee;top:-80px;right:-160px}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(circle at 40% 30%,#000,transparent 72%);opacity:.5}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(38px,7vw,66px);font-weight:700;line-height:1.03;letter-spacing:-.01em;margin:18px 0 6px}
+.hero .role{font-family:'Space Grotesk',sans-serif;font-size:clamp(18px,3vw,24px);font-weight:600;color:#e2e8f0}
+.hero p.lead{font-size:17px;color:var(--dim);max-width:660px;margin:18px 0 6px}
+.hero .ar{font-family:'Tajawal',sans-serif;direction:rtl;color:#a5b4fc;font-size:16px;margin-bottom:26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{padding:12px 20px;border-radius:11px;font-weight:600;font-size:14.5px;border:1px solid var(--line);transition:.16s}
+.btn.primary{background:var(--grad);color:#0a0f1e;border:0}
+.btn.primary:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.btn.ghost:hover{border-color:var(--violet);color:#fff;transform:translateY(-2px)}
+.stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:44px}
+.stat .n{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700}
+.stat .l{font-family:var(--mono);font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+
+section{padding:76px 0}
+.shead{margin-bottom:36px}
+.shead h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,4vw,38px);font-weight:700;margin:10px 0 8px;letter-spacing:-.01em}
+.shead p{color:var(--dim);max-width:700px;font-size:16px}
+
+.band{background:linear-gradient(180deg,#0b1020,#070a13);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.figure{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.figure img{display:block;width:100%}
+.note{font-family:var(--mono);font-size:13px;color:var(--dim);margin-top:16px;text-align:center}
+
+/* gallery */
+.cathead{font-family:var(--mono);color:var(--violet);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:44px 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.cathead:first-of-type{margin-top:0}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(345px,1fr));gap:22px}
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.2s;display:flex;flex-direction:column}
+.gcard:hover{transform:translateY(-5px);border-color:rgba(167,139,250,.5);box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.gcard .shot{display:block;height:208px;overflow:hidden;border-bottom:1px solid var(--line);position:relative}
+.gcard .shot img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:.5s ease}
+.gcard:hover .shot img{transform:scale(1.03)}
+.gcard .shot::after{content:"⤢ view";position:absolute;bottom:10px;right:10px;font-family:var(--mono);font-size:11px;color:#cbd5e1;background:rgba(8,11,22,.8);border:1px solid var(--line);padding:4px 9px;border-radius:7px;opacity:0;transition:.2s}
+.gcard:hover .shot::after{opacity:1}
+.gcard .body{padding:16px 18px;flex:1;display:flex;flex-direction:column}
+.gcard .num{font-family:var(--mono);font-size:11px;color:var(--cyan);letter-spacing:.08em}
+.gcard h4{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600;margin:5px 0 7px}
+.gcard p{color:var(--dim);font-size:13.7px;line-height:1.55;flex:1}
+.gcard .stk{font-family:var(--mono);font-size:11px;color:#7f8fb0;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+
+/* feature (device hero) */
+.feat{display:grid;grid-template-columns:.92fr 1.45fr;gap:36px;align-items:center;margin-bottom:40px}
+@media(max-width:820px){.feat{grid-template-columns:1fr}}
+.feat-txt .num{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:.1em}
+.feat-txt h3{font-family:'Space Grotesk',sans-serif;font-size:27px;font-weight:700;margin:9px 0 13px;letter-spacing:-.01em;line-height:1.15}
+.feat-txt p{color:var(--dim);font-size:15.5px;margin-bottom:15px}
+.feat-txt p b{color:#cbd5e1}
+.feat-txt .stk{font-family:var(--mono);font-size:12px;color:#8ea1c4;border-top:1px solid var(--line);padding-top:12px}
+.feat-img{display:block;overflow:hidden;transition:.25s}
+.feat-img:hover{transform:translateY(-4px)}
+.feat-img img{display:block;width:100%}
+
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.ecard{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:22px;transition:.18s;position:relative;overflow:hidden}
+.ecard::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:var(--grad);opacity:.7}
+.ecard:hover{transform:translateY(-4px);border-color:rgba(167,139,250,.5)}
+.ecard .ic{width:40px;height:40px;border-radius:11px;background:rgba(192,132,252,.12);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.ecard h4{font-family:'Space Grotesk',sans-serif;font-size:17px;margin-bottom:6px}
+.ecard p{color:var(--dim);font-size:14px;margin-bottom:12px}
+.ecard .st{font-family:var(--mono);font-size:11.5px;color:#8ea1c4}
+.ecard .pill{position:absolute;top:18px;right:16px;font-family:var(--mono);font-size:10px;padding:3px 8px;border-radius:20px;background:rgba(103,232,249,.1);color:var(--cyan);border:1px solid rgba(103,232,249,.2)}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font-family:var(--mono);font-size:13px;color:#cbd5e1;background:rgba(255,255,255,.03);border:1px solid var(--line);padding:9px 14px;border-radius:10px}
+.chip:hover{border-color:var(--violet);color:#fff}
+
+footer{border-top:1px solid var(--line);background:#080b16;padding:56px 0 40px;text-align:center}
+footer h3{font-family:'Space Grotesk',sans-serif;font-size:26px;margin-bottom:12px}
+footer p{color:var(--dim);margin-bottom:22px}
+footer .mono{color:#7c8aa8;font-size:13px;margin-top:26px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">&lt;/&gt; <b>halika</b>.dev</div>
+    <div class="navlinks">
+      <a href="#platform">Platform</a>
+      <a href="#devices">Devices</a>
+      <a href="#screens">Screens</a>
+      <a href="#ecosystem">Ecosystem</a>
+      <a class="cta" href="https://github.com/helika100100-design">GitHub ↗</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="glow g1"></div><div class="glow g2"></div><div class="hero-grid"></div>
+  <div class="wrap">
+    <div class="eyebrow">● Founder &amp; Full-Stack Platform Engineer</div>
+    <h1>Mohamed <span class="grad">Halika</span></h1>
+    <div class="role">I build security systems — cloud to camera.</div>
+    <p class="lead">Creator of <b style="color:#e9d5ff">SafeZone</b>, an AI-powered CCTV &amp; smart-home security platform serving New York: a FastAPI cloud brain, on-prem NVRs, an iOS/PWA app, a WordPress bridge, and smart wall-panels — architected and shipped end to end.</p>
+    <div class="ar">أبني SafeZone — منظومة مراقبة وأمن ذكي متكاملة، من السحابة حتى الكاميرا · نيويورك</div>
+    <div class="btns">
+      <a class="btn primary" href="#screens">Tour the product ↓</a>
+      <a class="btn ghost" href="https://github.com/helika100100-design">GitHub profile ↗</a>
+      <a class="btn ghost" href="https://safezoneny.com">safezoneny.com ↗</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n grad">99</div><div class="l">Features shipped</div></div>
+      <div class="stat"><div class="n grad">39</div><div class="l">Admin modules</div></div>
+      <div class="stat"><div class="n grad">95+</div><div class="l">API endpoints</div></div>
+      <div class="stat"><div class="n grad">6</div><div class="l">Integrated apps</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="platform" class="band">
+  <div class="wrap">
+    <div class="shead">
+      <div class="eyebrow">The system</div>
+      <h2>One cloud brain, <span class="grad">outbound-only edge</span></h2>
+      <p>SafeZone is a full commercial security stack — not a demo. The cloud is the single source of truth; every edge device dials out (no port-forwarding), and the whole system keeps working local-first when the internet drops.</p>
+    </div>
+    <div class="figure"><img src="architecture.png" alt="SafeZone system architecture"></div>
+    <div class="note">Cloud · NVR · Mobile · WordPress · Wall-Panel · Master — connected through one API.</div>
+  </div>
+</section>
+
+<!-- DEVICES & FIELD SOFTWARE -->
+<section id="devices">
+  <div class="wrap">
+    <div class="shead">
+      <div class="eyebrow">Hardware &amp; field software</div>
+      <h2>The software that runs on <span class="grad">the devices</span></h2>
+      <p>Beyond the cloud dashboard, SafeZone ships real, installable software for the field — an on-prem NVR box, a CCTV layout designer for technicians, and the customer mobile app.</p>
+    </div>
+
+    <div class="feat">
+      <div class="feat-txt">
+        <div class="num">◆ LIVE AI CAMERA WALL</div>
+        <h3>Every camera, with AI watching in real time</h3>
+        <p>The live wall streams every camera at once — daylight or night-vision IR — while an on-device <b>YOLO</b> model draws detection boxes on people and vehicles as they move. Layouts from 2×2 to 5×5, triage &amp; spot-monitor modes, and an activity timeline that logs every event.</p>
+        <div class="stk">multi-cam live · YOLO detection · local-first</div>
+      </div>
+      <a class="feat-img figure" href="nvr-livewall.png" target="_blank"><img src="nvr-livewall.png" alt="SafeZone live AI camera wall"></a>
+    </div>
+
+    <div class="feat">
+      <div class="feat-txt">
+        <div class="num">◆ CCTV LAYOUT DESIGNER</div>
+        <h3>Design a whole camera system before touching a wall</h3>
+        <p>A drag-and-drop CAD tool for installers: draw the floor plan, drop cameras with real <b>field-of-view cones</b>, route CAT6 cable, place PoE switches &amp; NVRs — and get instant <b>coverage %, blind-spot detection, a live bill of materials</b> and a PDF install report. 2D plan and 3D walkthrough, then "push to NVR".</p>
+        <div class="stk">React · Konva (2D) · Three.js (3D) · jsPDF</div>
+      </div>
+      <a class="feat-img figure" href="cctv-designer.png" target="_blank"><img src="cctv-designer.png" alt="SafeZone CCTV Layout Designer"></a>
+    </div>
+
+    <div class="gallery">
+      <div class="gcard"><a class="shot" href="nvr-monitor.png" target="_blank"><img src="nvr-monitor.png" alt="NVR Monitor"></a>
+        <div class="body"><div class="num">◆ NVR · ON-PREM</div><h4>NVR Monitor</h4>
+        <p>The dashboard running on the Mini-PC at each site: live wall, playback, smart locks, cables, topology, access control &amp; system health — offline-capable.</p>
+        <div class="stk">React · local-first · runs on the box</div></div></div>
+
+      <div class="gcard"><a class="shot" href="nvr-sitemap.png" target="_blank"><img src="nvr-sitemap.png" alt="NVR Site Map"></a>
+        <div class="body"><div class="num">◆ NVR · SITE MAP</div><h4>Live Site Map</h4>
+        <p>The floor plan with every camera, sensor, switch and cable placed — field-of-view overlays show exactly what each camera sees, right on the running NVR.</p>
+        <div class="stk">FOV overlay · cameras · sensors</div></div></div>
+
+      <div class="gcard"><a class="shot" href="nexus-playback.png" target="_blank"><img src="nexus-playback.png" alt="Nexus AI Playback"></a>
+        <div class="body"><div class="num">◆ AI PLAYBACK</div><h4>Nexus AI Playback</h4>
+        <p>Review recorded footage across 24 cameras with natural-language AI search (“red car”, “person with backpack”), YOLO event filters and a scrubber timeline.</p>
+        <div class="stk">AI search · YOLOv8 · timeline scrub</div></div></div>
+
+      <div class="gcard"><a class="shot" href="master-program.png" target="_blank"><img src="master-program.png" alt="Master Field Program"></a>
+        <div class="body"><div class="num">◆ MASTER · FIELD</div><h4>Master Field Program</h4>
+        <p>My on-site technician cockpit: every customer’s NVRs &amp; cameras, live system health, subscription override, impersonation, network scan and an audit trail.</p>
+        <div class="stk">technician_token · 2FA · full fleet</div></div></div>
+
+      <div class="gcard"><a class="shot" href="mobile-app.png" target="_blank"><img src="mobile-app.png" alt="Mobile App"></a>
+        <div class="body"><div class="num">◆ MOBILE · PWA + iOS</div><h4>Customer Mobile App</h4>
+        <p>8 screens the customer lives in: support chat, billing &amp; invoices, camera-linked conversations, push notifications and granular alert preferences — fully bilingual.</p>
+        <div class="stk">PWA · Swift wrapper · APNs</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREENS GALLERY -->
+<section id="screens">
+  <div class="wrap">
+    <div class="shead">
+      <div class="eyebrow">The cloud admin suite</div>
+      <h2>15 more screens from <span class="grad">the dashboard</span></h2>
+      <p>And on the cloud side — a 39-module bilingual admin suite. Every image below is a live interface; click any screen to open it full-size.</p>
+    </div>
+
+    <div class="cathead">// Operations &amp; command</div>
+    <div class="gallery">
+      <div class="gcard"><a class="shot" href="command-center.png" target="_blank"><img src="command-center.png" alt="Command Center"></a>
+        <div class="body"><div class="num">01 · OVERVIEW</div><h4>Command Center</h4>
+        <p>The operator's cockpit — live NVR health, MRR, hot leads, a unified activity feed and subscription health across every customer, refreshed live.</p>
+        <div class="stk">real-time · KPIs · unified feed</div></div></div>
+
+      <div class="gcard"><a class="shot" href="nvr-fleet.png" target="_blank"><img src="nvr-fleet.png" alt="NVR Fleet Monitor"></a>
+        <div class="body"><div class="num">02 · DEVICES</div><h4>NVR Fleet Monitor</h4>
+        <p>Every customer's Mini-PC NVR on one screen: heartbeat, firmware drift, open alerts, cameras up/down — with one-click remote restart, update and export.</p>
+        <div class="stk">heartbeat · remote actions</div></div></div>
+
+      <div class="gcard"><a class="shot" href="software-updates.png" target="_blank"><img src="software-updates.png" alt="OTA Software Updates"></a>
+        <div class="body"><div class="num">03 · OTA</div><h4>Software Updates</h4>
+        <p>Staged firmware rollout across the whole fleet — target a cohort, watch adoption in real time, and roll back safely if something regresses.</p>
+        <div class="stk">staged rollout · rollback</div></div></div>
+
+      <div class="gcard"><a class="shot" href="master-tools.png" target="_blank"><img src="master-tools.png" alt="Master Field Tools"></a>
+        <div class="body"><div class="num">04 · MASTER</div><h4>Master Field Tools</h4>
+        <p>Technician-only, hardware-gated tools: subscription override, customer impersonation for debugging, and a LAN camera / PoE-switch scanner — behind IP allowlist + 2FA.</p>
+        <div class="stk">technician_token · 2FA</div></div></div>
+    </div>
+
+    <div class="cathead">// Communications &amp; AI</div>
+    <div class="gallery">
+      <div class="gcard"><a class="shot" href="call-center.png" target="_blank"><img src="call-center.png" alt="AI Call Center"></a>
+        <div class="body"><div class="num">05 · CALLS</div><h4>AI Call Center</h4>
+        <p>Inbound calls transcribed <b>live in Arabic + English</b>, with per-line sentiment, auto-detected intent, extracted entities and AI-suggested actions (book · ticket · quote). Audio is never stored — transcript only.</p>
+        <div class="stk">live transcription · sentiment · privacy-first</div></div></div>
+
+      <div class="gcard"><a class="shot" href="inbox.png" target="_blank"><img src="inbox.png" alt="Unified Inbox"></a>
+        <div class="body"><div class="num">06 · INBOX</div><h4>Unified Inbox</h4>
+        <p>Website chat, app chat, email and calls collapse into one threaded queue, each conversation tied to a single customer identity.</p>
+        <div class="stk">omni-channel · threaded</div></div></div>
+
+      <div class="gcard"><a class="shot" href="email.png" target="_blank"><img src="email.png" alt="Email Client"></a>
+        <div class="body"><div class="num">07 · MAIL</div><h4>Email Client</h4>
+        <p>A full mailbox synced with Zoho right inside the dashboard — read, compose and link any message to a customer record.</p>
+        <div class="stk">Zoho sync · compose</div></div></div>
+
+      <div class="gcard"><a class="shot" href="ai-events.png" target="_blank"><img src="ai-events.png" alt="AI Detection Events"></a>
+        <div class="body"><div class="num">08 · AI EVENTS</div><h4>AI Detection Events</h4>
+        <p>YOLO-powered person / vehicle detections stream in with confidence scores and snapshots, ready to promote into alerts in one tap.</p>
+        <div class="stk">YOLO · confidence · snapshots</div></div></div>
+    </div>
+
+    <div class="cathead">// Customers &amp; sales</div>
+    <div class="gallery">
+      <div class="gcard"><a class="shot" href="customers.png" target="_blank"><img src="customers.png" alt="Customer 360"></a>
+        <div class="body"><div class="num">09 · CUSTOMERS</div><h4>Customer 360</h4>
+        <p>Every customer with lifetime value, plan, devices and notes — the single identity that ties billing, chat and hardware together.</p>
+        <div class="stk">LTV · unified identity</div></div></div>
+
+      <div class="gcard"><a class="shot" href="leads.png" target="_blank"><img src="leads.png" alt="Leads Pipeline"></a>
+        <div class="body"><div class="num">10 · LEADS</div><h4>Leads Pipeline</h4>
+        <p>Pricing-page and chat leads captured with status, estimated value and source — ready to qualify and convert.</p>
+        <div class="stk">capture · status · value</div></div></div>
+
+      <div class="gcard"><a class="shot" href="quotes.png" target="_blank"><img src="quotes.png" alt="Quotes"></a>
+        <div class="body"><div class="num">11 · QUOTES</div><h4>Quotes</h4>
+        <p>Build and track per-customer quotes wired to plans and the sales pipeline, from draft to accepted.</p>
+        <div class="stk">quote builder · pipeline</div></div></div>
+
+      <div class="gcard"><a class="shot" href="appointments.png" target="_blank"><img src="appointments.png" alt="Appointments"></a>
+        <div class="body"><div class="num">12 · SCHEDULE</div><h4>Appointments</h4>
+        <p>Site visits and installs scheduled with status and technician assignment, synced to the service calendar.</p>
+        <div class="stk">scheduling · dispatch</div></div></div>
+    </div>
+
+    <div class="cathead">// Billing, support &amp; delivery</div>
+    <div class="gallery">
+      <div class="gcard"><a class="shot" href="subscriptions.png" target="_blank"><img src="subscriptions.png" alt="Subscriptions"></a>
+        <div class="body"><div class="num">13 · BILLING</div><h4>Subscriptions</h4>
+        <p>The 5-stage suspension ladder — <span class="mono">active → grace → mobile-limit → no-recording → nvr-down</span> — enforced automatically by a cron advancer, with manual overrides.</p>
+        <div class="stk">Stripe + manual · auto-enforce</div></div></div>
+
+      <div class="gcard"><a class="shot" href="tickets.png" target="_blank"><img src="tickets.png" alt="Support Tickets"></a>
+        <div class="body"><div class="num">14 · SUPPORT</div><h4>Support Tickets</h4>
+        <p>Maintenance and service tickets — openable by customers straight from an email magic-link (no login) and tracked all the way to resolution.</p>
+        <div class="stk">magic-link · SLA tracking</div></div></div>
+
+      <div class="gcard"><a class="shot" href="workflow.png" target="_blank"><img src="workflow.png" alt="Delivery Dashboard"></a>
+        <div class="body"><div class="num">15 · DELIVERY</div><h4>Delivery Dashboard</h4>
+        <p>The living roadmap that runs the build — 99 dependency-tracked features across six workstreams and five sprints, synced from a single source of truth.</p>
+        <div class="stk">99 features · 5 sprints</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ecosystem -->
+<section id="ecosystem" class="band">
+  <div class="wrap">
+    <div class="shead">
+      <div class="eyebrow">The ecosystem</div>
+      <h2>Six apps, <span class="grad">one platform</span></h2>
+      <p>Every layer of SafeZone is its own codebase, designed to extend cleanly rather than fork.</p>
+    </div>
+    <div class="grid3">
+      <a class="ecard" href="https://github.com/helika100100-design/safezone-cloud">
+        <div class="pill">core</div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M6 18a4 4 0 0 1 .5-8 5.5 5.5 0 0 1 10.6-1.3A4.2 4.2 0 0 1 18 18Z"/></svg></div><h4>SafeZone Cloud</h4>
+        <p>Central API &amp; source of truth — 95+ endpoints, 22 tables, Stripe billing, unified inbox, audit logs.</p>
+        <div class="st">FastAPI · SQLite · Cloudflare Tunnel</div>
+      </a>
+      <a class="ecard" href="https://github.com/helika100100-design/safezone-nvr">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M3 7l13 3-1 4-13-3z"/><path d="M15 11l6-2v6l-6-2M4 14v4h5"/></svg></div><h4>NVR Helper</h4>
+        <p>On-prem Mini-PC — camera gateway, AI events, config backup/restore, local-first fail-safe.</p>
+        <div class="st">Python · WebSocket · RTSP/HLS</div>
+      </a>
+      <a class="ecard" href="https://github.com/helika100100-design/safezone-mobile">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><h4>Mobile App</h4>
+        <p>iOS + PWA — live view, playback, chat, billing and QR device pairing for customers.</p>
+        <div class="st">Swift · PWA · APNs</div>
+      </a>
+      <a class="ecard" href="https://github.com/helika100100-design/safezone-bridge">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18"/></svg></div><h4>WordPress Bridge</h4>
+        <p>Admin dashboard, leads and unified inbox delivered right inside safezoneny.com.</p>
+        <div class="st">PHP · REST · Webhooks</div>
+      </a>
+      <a class="ecard" href="https://github.com/helika100100-design/safezone-wall-panel">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M4 11l8-6 8 6M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></div><h4>Wall Panel</h4>
+        <p>Smart-home hub — Ring, locks, thermostats, sensors and intercom unified in one surface.</p>
+        <div class="st">JS · WebSocket · Vendor APIs</div>
+      </a>
+      <div class="ecard" style="opacity:.9">
+        <div class="pill">field</div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M15 3a5 5 0 0 0-4.5 7L4 16.5 7.5 20l6.5-6.5A5 5 0 1 0 15 3Z"/></svg></div><h4>Master Tool</h4>
+        <p>Technician-only field app — network build, camera config and admin override on-site.</p>
+        <div class="st">technician_token · IP allowlist · 2FA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="shead">
+      <div class="eyebrow">Toolbox</div>
+      <h2>Tech I <span class="grad">build with</span></h2>
+    </div>
+    <div class="chips">
+      <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">SQLite</span>
+      <span class="chip">WebSocket</span><span class="chip">iOS · Swift</span><span class="chip">PWA</span>
+      <span class="chip">JavaScript</span><span class="chip">WordPress · PHP</span><span class="chip">Stripe</span>
+      <span class="chip">Cloudflare Tunnel</span><span class="chip">Caddy</span><span class="chip">systemd</span>
+      <span class="chip">Ubuntu autoinstall</span><span class="chip">YOLO · AI</span><span class="chip">Zoho Mail API</span>
+      <span class="chip">APNs</span><span class="chip">RTSP / HLS</span>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h3>Let's build something secure.</h3>
+    <p>Open to collaborations, security projects, and interesting problems.</p>
+    <div class="btns" style="justify-content:center">
+      <a class="btn primary" href="mailto:mohamedstudioctv@gmail.com">Email me</a>
+      <a class="btn ghost" href="https://github.com/helika100100-design">GitHub</a>
+      <a class="btn ghost" href="https://safezoneny.com">safezoneny.com</a>
+    </div>
+    <div class="mono">© <span id="yr"></span> Mohamed Halika · SafeZone NY · CCTV + AI · New York 🗽</div>
+  </div>
+</footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>
